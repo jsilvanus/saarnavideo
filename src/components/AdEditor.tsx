@@ -98,6 +98,12 @@ export default function AdEditor({ projectId }: { projectId: string }) {
         <button onClick={save}>Tallenna</button> <a href={`${base}/export?format=vtt`}>Lataa VTT</a> <a href={`${base}/export?format=json`}>Lataa JSON</a>
       </p>
       <p role="status">{status}</p>
+      <details>
+        <summary>Äänitiedoston teko (palvelimella)</summary>
+        <p>Hyväksy kuvaukset ja aja työkoneella (Piper-ääni asetettuna, <code>AD_TTS_MODEL_DIR</code>):</p>
+        <pre>npm run ad:render -- --project {projectId} --out ./ad-out</pre>
+        <p>Kansioon tulee ad.m4a, ad.wav, cues.vtt, cues.json ja UPLOAD.md. Ylipitkistä kuvauksista tulee virhe: lyhennä teksti.</p>
+      </details>
     </main>
   );
 }

@@ -25,5 +25,8 @@ The speech gaps need no separate auditor export: saarnavideo already holds the t
 - `GET/PUT /api/projects/{id}/ad` read and save cues (validated). `POST /api/projects/{id}/ad/draft {events, sourceId?, save?}` drafts template cues from pirundown fire events and the active transcript (speech gaps). `GET .../ad/export?format=vtt|json`.
 - Editor page: `/projects/{id}/ad` (`AdEditor`): per-cue start, latest end, text with the character budget, draft/approved, draft from events, VTT/JSON download.
 
+- Fire log: `POST .../ad/draft {history, recordingStart, offsetSeconds?, variables?}` takes pirundown's `rundown.history` (GET /api/v1/rundown; newest first, at most 100 entries, so fetch it soon after the service) and the ISO wall-clock time of second 0 of the recording.
+- Producing the audio: `npm run ad:render -- --project <id> --out <dir> [--drafts] [--duck-db -12]` (`scripts/ad-render.ts`, `src/lib/ad/produce.ts`). Uses approved cues (or all with `--drafts`), Piper from `AD_TTS_MODEL_DIR`, the project's first source as programme, and writes the operator bundle. Fails before rendering when a cue overflows its window.
+
 ## Not built yet
-Reading the pirundown fire log directly (events are posted as JSON for now), TTS/render/bundle triggered from the UI, the worker job type (on hold, it touches fffleet).
+A UI button/worker job for rendering (a CLI for now; a MediaJob type would touch the worker and fffleet routing, on hold).

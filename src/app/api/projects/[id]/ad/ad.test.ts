@@ -34,6 +34,13 @@ describe("audio description routes", () => {
     expect(body.cues[0]).toMatchObject({ startSeconds: 2, maxEndSeconds: 20 });
     expect(body.cues[1]).toMatchObject({ startSeconds: 60, maxEndSeconds: 100, text: "Pastori Matti nousee saarnatuoliin." });
 
+    const fromLog = await draft(
+      req("POST", { history: [{ timestamp: "2026-12-06T10:00:05.000Z", type: "cue_fired", detail: { id: "alkusoitto", title: "Alkusoitto" } }], recordingStart: "2026-12-06T10:00:00.000Z" }),
+      ctx(projectId),
+    );
+    expect((await fromLog.json()).cues[0]).toMatchObject({ startSeconds: 5, maxEndSeconds: 20 });
+    expect((await draft(req("POST", { history: [] }), ctx(projectId))).status).toBe(400);
+
     const got = await (await GET(req("GET"), ctx(projectId))).json();
     expect(got.cues).toHaveLength(2);
     const bad = await PUT(req("PUT", { cues: [{ ...got.cues[0], text: "" }] }), ctx(projectId));
