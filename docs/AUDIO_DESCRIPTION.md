@@ -15,5 +15,10 @@ YouTube Studio > Subtitles/Languages > Finnish > Descriptive audio > Add (needs 
 ## Rules
 CPU only, no GPU window issues. No test audio to the church speakers. No real recordings or transcripts in tests (tests use generated tones and a fake synthesizer).
 
+5. **Templates** (`templates.ts`): `cuesFromRundown(events, speech, duration)` turns pirundown item ids/titles plus the times they were fired into draft cues (Lutheran service order, Finnish). Unknown items are returned as `skipped`.
+6. **Bundle** (`bundle.ts`): `makeOperatorBundle` writes ad.m4a, ad.wav, cues.vtt, cues.json and UPLOAD.md for the operator.
+
+The speech gaps need no separate auditor export: saarnavideo already holds the transcript segments, so `speechGaps()` runs on those.
+
 ## Not built yet
-Prisma model and editor tab, pirundown templates, auditor speech-gap export, operator bundle (zip with wav/m4a, VTT, steps), worker job type, m4a encode.
+Prisma model and editor tab, a route that reads the pirundown fire log, the worker job type (on hold, it touches fffleet).
