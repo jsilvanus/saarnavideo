@@ -106,6 +106,7 @@ model Project {
   outputs Output[]
   publications Publication[]
   assets Asset[]
+  adTrack AdTrack?
 }
 
 model Source {
@@ -386,4 +387,14 @@ model Import {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([system, externalId])
+}
+
+/// Audio description cues of a project (see docs/AUDIO_DESCRIPTION.md). `cues` is the AdCue[] JSON.
+model AdTrack {
+  id String @id @default(cuid())
+  projectId String @unique
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  cues Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

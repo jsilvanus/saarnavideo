@@ -20,5 +20,10 @@ CPU only, no GPU window issues. No test audio to the church speakers. No real re
 
 The speech gaps need no separate auditor export: saarnavideo already holds the transcript segments, so `speechGaps()` runs on those.
 
+## App (this repo)
+- `AdTrack` model (one per project; `cues` JSON). Apply with `npm run db:push` (the migrations folder is historical).
+- `GET/PUT /api/projects/{id}/ad` read and save cues (validated). `POST /api/projects/{id}/ad/draft {events, sourceId?, save?}` drafts template cues from pirundown fire events and the active transcript (speech gaps). `GET .../ad/export?format=vtt|json`.
+- Editor page: `/projects/{id}/ad` (`AdEditor`): per-cue start, latest end, text with the character budget, draft/approved, draft from events, VTT/JSON download.
+
 ## Not built yet
-Prisma model and editor tab, a route that reads the pirundown fire log, the worker job type (on hold, it touches fffleet).
+Reading the pirundown fire log directly (events are posted as JSON for now), TTS/render/bundle triggered from the UI, the worker job type (on hold, it touches fffleet).
